@@ -1,0 +1,24 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ai-war-simulator",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "server.js"
+      ],
+      "port": 5177
+    },
+    {
+      "name": "ai-war-simulator-mock",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "MOCK_AI=1",
+        "PORT=5178",
+        "node",
+        "server.js"
+      ],
+      "port": 5178
+    }
+  ]
+}

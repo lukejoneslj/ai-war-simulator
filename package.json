@@ -1,0 +1,12 @@
+{
+  "name": "ai-war-simulator",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "AI army-drafting battle sandbox. LLMs spend $500 on an army, then armies fight.",
+  "scripts": {
+    "start": "node server.js",
+    "sounds": "node scripts/fetch-sounds.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

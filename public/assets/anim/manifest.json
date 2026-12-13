@@ -1,0 +1,101 @@
+[
+  {
+    "id": "recruit",
+    "w": 150,
+    "h": 150,
+    "groundY": 0.919,
+    "anchorX": 0.417,
+    "name": "Recruit",
+    "action": "Sword Slash"
+  },
+  {
+    "id": "spear",
+    "w": 160,
+    "h": 160,
+    "groundY": 0.922,
+    "anchorX": 0.385,
+    "name": "Spearman",
+    "action": "Spear Thrust"
+  },
+  {
+    "id": "shield",
+    "w": 150,
+    "h": 150,
+    "groundY": 0.912,
+    "anchorX": 0.408,
+    "name": "Shieldbearer",
+    "action": "Shield Bash"
+  },
+  {
+    "id": "knight",
+    "w": 180,
+    "h": 180,
+    "groundY": 0.901,
+    "anchorX": 0.457,
+    "name": "Knight",
+    "action": "Gallop & Charge"
+  },
+  {
+    "id": "giant",
+    "w": 180,
+    "h": 180,
+    "groundY": 0.915,
+    "anchorX": 0.358,
+    "name": "Giant",
+    "action": "Heavy Club Smash"
+  },
+  {
+    "id": "archer",
+    "w": 155,
+    "h": 155,
+    "groundY": 0.922,
+    "anchorX": 0.392,
+    "name": "Archer",
+    "action": "Bow Draw & Shoot"
+  },
+  {
+    "id": "horsearcher",
+    "w": 180,
+    "h": 180,
+    "groundY": 0.909,
+    "anchorX": 0.496,
+    "name": "Horse Archer",
+    "action": "Gallop & Bow Shot"
+  },
+  {
+    "id": "grenadier",
+    "w": 160,
+    "h": 160,
+    "groundY": 0.919,
+    "anchorX": 0.466,
+    "name": "Grenadier",
+    "action": "Bomb Lob Throw"
+  },
+  {
+    "id": "sniper",
+    "w": 165,
+    "h": 165,
+    "groundY": 0.922,
+    "anchorX": 0.228,
+    "name": "Sniper",
+    "action": "Aim, Fire & Bolt"
+  },
+  {
+    "id": "catapult",
+    "w": 185,
+    "h": 185,
+    "groundY": 0.927,
+    "anchorX": 0.478,
+    "name": "Catapult",
+    "action": "Launch & Reload"
+  },
+  {
+    "id": "medic",
+    "w": 155,
+    "h": 155,
+    "groundY": 0.915,
+    "anchorX": 0.423,
+    "name": "Medic",
+    "action": "Healing Pulse"
+  }
+]

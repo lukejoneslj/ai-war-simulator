@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unit Animations Preview — AI War Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1c1c22;
+      --red: #f05d4f;
+      --blue: #4f8af0;
+      --gold: #ffd23f;
+      --muted: #727280;
+      --line: #e4e4ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f8f9fa;
+      color: var(--ink);
+      font-family: 'Nunito', system-ui, sans-serif;
+      padding: 20px;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+
+    /* Top header + controls */
+    .head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 18px;
+    }
+    .title {
+      font-family: 'Lilita One', sans-serif; font-size: 32px; color: var(--gold);
+      text-shadow: -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink), 2px 2px 0 var(--ink), 0 4px 0 var(--ink);
+      letter-spacing: 0.5px; margin: 0;
+    }
+    .sub { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 16px;
+      box-shadow: 0 3px 0 var(--ink); padding: 8px 14px;
+    }
+    .seg { display: inline-flex; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+    .seg button {
+      border: none; background: #fff; padding: 5px 12px; font: 800 13px 'Nunito', sans-serif;
+      cursor: pointer; color: var(--ink);
+    }
+    .seg button.active-red { background: var(--red); color: #fff; }
+    .seg button.active-blue { background: var(--blue); color: #fff; }
+    .btn {
+      font: 800 13px 'Nunito', sans-serif; border: 2px solid var(--ink); border-radius: 10px;
+      background: #fff; padding: 5px 12px; cursor: pointer; box-shadow: 0 2px 0 var(--ink);
+      color: var(--ink);
+    }
+    .btn:active { transform: translateY(2px); box-shadow: none; }
+    .btn.on { background: var(--gold); }
+    .ctrl-grp { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; }
+    .ctrl-grp input[type="range"] { width: 96px; accent-color: var(--ink); cursor: pointer; }
+    .pill {
+      display: inline-block; min-width: 44px; text-align: center;
+      background: #f2f2f7; border-radius: 999px; padding: 2px 8px; font-weight: 900;
+    }
+    a.back {
+      text-decoration: none; font-weight: 800; font-size: 13px; color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 10px; padding: 5px 12px; background: #fff;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    /* Live Mini Battlefield Strip */
+    .arena-card {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 18px;
+      box-shadow: 0 4px 0 var(--ink); overflow: hidden; margin-bottom: 20px;
+    }
+    .arena-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 16px; border-bottom: 2px solid var(--line); font-size: 12px; font-weight: 800; color: var(--muted);
+    }
+    .arena-hdr strong { color: var(--ink); font-size: 13px; }
+    #miniArena { width: 100%; height: 148px; display: block; }
+
+    /* Unit cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 18px;
+      box-shadow: 0 4px 0 var(--ink); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-hd {
+      padding: 10px 14px; border-bottom: 2px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-hd .nm { font: 20px 'Lilita One', sans-serif; letter-spacing: 0.4px; }
+    .card-hd .act {
+      font-size: 11px; font-weight: 800; color: var(--muted);
+      background: #f3f3f8; padding: 3px 9px; border-radius: 999px;
+    }
+    .stage {
+      background-color: #ffffff;
+      background-image: radial-gradient(#e6e7ee 1px, transparent 1px);
+      background-size: 14px 14px;
+      padding: 12px 14px;
+      display: flex; align-items: flex-end; justify-content: space-around; gap: 10px;
+    }
+    .stage-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .stage-lbl { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+    .filmstrip {
+      display: none;
+      border-top: 2px solid var(--line);
+      background: #fbfbfd;
+      padding: 8px;
+      overflow-x: auto;
+    }
+    .filmstrip.show { display: block; }
+    .filmstrip img { height: 58px; display: block; image-rendering: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1 class="title">Nano Banana 3×3 Unit Animations</h1>
+        <div class="sub">All 11 Option A (Faithful Pawn+) units · 9-frame loops · True transparent alpha · Not wired into the game yet</div>
+      </div>
+      <div class="bar">
+        <div class="seg">
+          <button id="btnRed" class="active-red">Red</button>
+          <button id="btnBlue">Blue</button>
+        </div>
+        <button id="btnPlay" class="btn on">Pause</button>
+        <div class="ctrl-grp">
+          <span>Speed</span>
+          <input id="rngFps" type="range" min="4" max="20" value="10" />
+          <span id="fpsVal" class="pill">10 fps</span>
+        </div>
+        <div class="ctrl-grp">
+          <span>Frame</span>
+          <input id="rngFrame" type="range" min="0" max="8" value="0" />
+          <span id="frameVal" class="pill">1 / 9</span>
+        </div>
+        <button id="btnFilm" class="btn">Show Filmstrips</button>
+        <a class="back" href="/">← Back to Game</a>
+      </div>
+    </div>
+
+    <!-- Live 1x Scale Mini Clash Preview -->
+    <div class="arena-card">
+      <div class="arena-hdr">
+        <strong>Live 1x Battle-Scale Lineup (Red vs Blue)</strong>
+        <span>How the animations feel together at actual game scale on the white battlefield</span>
+      </div>
+      <canvas id="miniArena"></canvas>
+    </div>
+
+    <!-- All 11 Unit Animation Cards -->
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <script>
+    const GAME_SCALE_H = {
+      recruit: 44, spear: 48, shield: 48, knight: 68, giant: 84,
+      archer: 46, horsearcher: 66, grenadier: 52, sniper: 46, catapult: 68, medic: 46,
+    };
+
+    let team = 'red';
+    let playing = true;
+    let fps = 10;
+    let frameIdx = 0;
+    let showFilmstrips = false;
+    let units = [];
+    const imgs = {}; // id -> { red: Image, blue: Image }
+    const cards = [];
+
+    async function loadImage(src) {
+      return new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = rej;
+        im.src = src;
+      });
+    }
+
+    async function init() {
+      units = await fetch('assets/anim/manifest.json').then((r) => r.json());
+      await Promise.all(units.map(async (u) => {
+        const [r, b] = await Promise.all([
+          loadImage(`assets/anim/${u.id}_red_strip.png`),
+          loadImage(`assets/anim/${u.id}_blue_strip.png`),
+        ]);
+        imgs[u.id] = { red: r, blue: b };
+      }));
+      buildCards();
+      requestAnimationFrame(loop);
+    }
+
+    function buildCards() {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      cards.length = 0;
+      const dpr = window.devicePixelRatio || 1;
+      for (const u of units) {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `
+          <div class="card-hd">
+            <span class="nm">${u.name}</span>
+            <span class="act">${u.action}</span>
+          </div>
+          <div class="stage">
+            <div class="stage-col">
+              <canvas class="big"></canvas>
+              <span class="stage-lbl">Zoomed (140px)</span>
+            </div>
+            <div class="stage-col">
+              <canvas class="small"></canvas>
+              <span class="stage-lbl">1x Battle Scale</span>
+            </div>
+          </div>
+          <div class="filmstrip"><img src="assets/anim/${u.id}_${team}_strip.png" alt="${u.name} 9 frames" /></div>
+        `;
+        const cBig = el.querySelector('canvas.big');
+        cBig.width = 148 * dpr; cBig.height = 148 * dpr;
+        cBig.style.width = '148px'; cBig.style.height = '148px';
+        const cSmall = el.querySelector('canvas.small');
+        cSmall.width = 96 * dpr; cSmall.height = 96 * dpr;
+        cSmall.style.width = '96px'; cSmall.style.height = '96px';
+        grid.appendChild(el);
+        cards.push({ u, cBig, cSmall, filmImg: el.querySelector('.filmstrip img'), filmWrap: el.querySelector('.filmstrip') });
+      }
+    }
+
+    function drawFrame(ctx, img, f, w, h, groundY, drawSize, cx, cy, flip = false) {
+      const sw = img.naturalHeight;
+      ctx.save();
+      ctx.translate(cx, cy);
+      // Soft ground shadow
+      ctx.fillStyle = 'rgba(28,28,34,0.14)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, drawSize * 0.25, drawSize * 0.075, 0, 0, Math.PI * 2);
+      ctx.fill();
+      if (flip) ctx.scale(-1, 1);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, f * sw, 0, sw, sw, -drawSize / 2, -drawSize * groundY, drawSize, drawSize);
+      ctx.restore();
+    }
+
+    function renderMiniArena(fGlobal) {
+      const cv = document.getElementById('miniArena');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = cv.getBoundingClientRect();
+      if (cv.width !== Math.round(rect.width * dpr) || cv.height !== Math.round(rect.height * dpr)) {
+        cv.width = Math.round(rect.width * dpr);
+        cv.height = Math.round(rect.height * dpr);
+      }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle Red/Blue arena edge tint + dashed midline matching the real game
+      const g0 = ctx.createLinearGradient(0, 0, W / 2, 0);
+      g0.addColorStop(0, 'rgba(240,93,79,0.08)'); g0.addColorStop(1, 'rgba(240,93,79,0)');
+      ctx.fillStyle = g0; ctx.fillRect(0, 0, W / 2, H);
+      const g1 = ctx.createLinearGradient(W, 0, W / 2, 0);
+      g1.addColorStop(0, 'rgba(79,138,240,0.08)'); g1.addColorStop(1, 'rgba(79,138,240,0)');
+      ctx.fillStyle = g1; ctx.fillRect(W / 2, 0, W / 2, H);
+      ctx.save();
+      ctx.strokeStyle = '#d4d4de'; ctx.lineWidth = 2; ctx.setLineDash([4, 8]);
+      ctx.beginPath(); ctx.moveTo(W / 2, 10); ctx.lineTo(W / 2, H - 10); ctx.stroke();
+      ctx.restore();
+
+      // Line up 6 Red units on the left vs 6 Blue units on the right with slight staggered phases!
+      const lineup = ['catapult', 'sniper', 'archer', 'knight', 'giant', 'recruit'];
+      const pad = Math.min(80, W * 0.06);
+      const halfSpan = W / 2 - pad - 38;
+      lineup.forEach((uid, i) => {
+        const u = units.find((x) => x.id === uid);
+        if (!u) return;
+        const frac = i / (lineup.length - 1);
+        const rx = pad + frac * halfSpan;
+        const bx = W - rx;
+        const y = H * 0.78 + (i % 2 === 0 ? -8 : 8);
+        const sz = GAME_SCALE_H[uid] || 48;
+        const fR = (fGlobal + i * 2) % 9;
+        const fB = (fGlobal + i * 2 + 4) % 9;
+        drawFrame(ctx, imgs[uid].red, fR, u.w, u.h, u.groundY, sz, rx, y, false);
+        drawFrame(ctx, imgs[uid].blue, fB, u.w, u.h, u.groundY, sz, bx, y, true);
+      });
+    }
+
+    let last = performance.now(), acc = 0;
+    function loop(now) {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (playing) {
+        acc += dt * fps;
+        if (acc >= 1) {
+          frameIdx = (frameIdx + Math.floor(acc)) % 9;
+          acc %= 1;
+          document.getElementById('rngFrame').value = frameIdx;
+          document.getElementById('frameVal').textContent = `${frameIdx + 1} / 9`;
+        }
+      }
+      const dpr = window.devicePixelRatio || 1;
+      for (const c of cards) {
+        const img = imgs[c.u.id][team];
+        const ctx1 = c.cBig.getContext('2d');
+        ctx1.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx1.clearRect(0, 0, 148, 148);
+        drawFrame(ctx1, img, frameIdx, c.u.w, c.u.h, c.u.groundY, 134, 74, 130, false);
+
+        const ctx2 = c.cSmall.getContext('2d');
+        ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx2.clearRect(0, 0, 96, 96);
+        const sz = GAME_SCALE_H[c.u.id] || 48;
+        drawFrame(ctx2, img, frameIdx, c.u.w, c.u.h, c.u.groundY, sz, 48, 84, false);
+      }
+      renderMiniArena(frameIdx);
+      requestAnimationFrame(loop);
+    }
+
+    // Controls
+    const btnRed = document.getElementById('btnRed');
+    const btnBlue = document.getElementById('btnBlue');
+    const syncTeam = () => {
+      btnRed.className = team === 'red' ? 'active-red' : '';
+      btnBlue.className = team === 'blue' ? 'active-blue' : '';
+      for (const c of cards) c.filmImg.src = `assets/anim/${c.u.id}_${team}_strip.png`;
+    };
+    btnRed.onclick = () => { team = 'red'; syncTeam(); };
+    btnBlue.onclick = () => { team = 'blue'; syncTeam(); };
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.onclick = () => {
+      playing = !playing;
+      btnPlay.textContent = playing ? 'Pause' : 'Play';
+      btnPlay.classList.toggle('on', playing);
+    };
+
+    document.getElementById('rngFps').oninput = (e) => {
+      fps = +e.target.value;
+      document.getElementById('fpsVal').textContent = `${fps} fps`;
+    };
+    document.getElementById('rngFrame').oninput = (e) => {
+      playing = false;
+      btnPlay.textContent = 'Play';
+      btnPlay.classList.remove('on');
+      frameIdx = +e.target.value;
+      document.getElementById('frameVal').textContent = `${frameIdx + 1} / 9`;
+    };
+    const btnFilm = document.getElementById('btnFilm');
+    btnFilm.onclick = () => {
+      showFilmstrips = !showFilmstrips;
+      btnFilm.classList.toggle('on', showFilmstrips);
+      btnFilm.textContent = showFilmstrips ? 'Hide Filmstrips' : 'Show Filmstrips';
+      for (const c of cards) c.filmWrap.classList.toggle('show', showFilmstrips);
+    };
+
+    init();
+  </script>
+</body>
+</html>

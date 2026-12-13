@@ -1,0 +1,235 @@
+{
+  "hit": [
+    {
+      "file": "hit_0.mp3",
+      "id": 547037,
+      "name": "Hit Swing Sword",
+      "by": "CogFireStudios",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.902268,
+      "url": "https://freesound.org/s/547037/"
+    },
+    {
+      "file": "hit_1.mp3",
+      "id": 446014,
+      "name": "wpn_3 generic.wav",
+      "by": "SlavicMagic",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.677982,
+      "url": "https://freesound.org/s/446014/"
+    },
+    {
+      "file": "hit_2.mp3",
+      "id": 446015,
+      "name": "wpn_2 generic.wav",
+      "by": "SlavicMagic",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.844467,
+      "url": "https://freesound.org/s/446015/"
+    }
+  ],
+  "smash": [
+    {
+      "file": "smash_0.mp3",
+      "id": 244983,
+      "name": "ANI Big Pipe Hit",
+      "by": "ani_music",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 1,
+      "url": "https://freesound.org/s/244983/"
+    },
+    {
+      "file": "smash_1.mp3",
+      "id": 517744,
+      "name": "Punch",
+      "by": "danlucaz",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 1.01007,
+      "url": "https://freesound.org/s/517744/"
+    }
+  ],
+  "charge": [
+    {
+      "file": "charge_0.mp3",
+      "id": 269571,
+      "name": "horse neigh shortened.wav",
+      "by": "shadoWisp",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 1.4666,
+      "url": "https://freesound.org/s/269571/"
+    }
+  ],
+  "bow": [
+    {
+      "file": "bow_0.mp3",
+      "id": 384915,
+      "name": "Bow Release (Bow and Arrow)",
+      "by": "Ali_6868",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.75,
+      "url": "https://freesound.org/s/384915/"
+    },
+    {
+      "file": "bow_1.mp3",
+      "id": 394180,
+      "name": "Arrow Loose and Flyby",
+      "by": "saturdaysoundguy",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.642667,
+      "url": "https://freesound.org/s/394180/"
+    }
+  ],
+  "thunk": [
+    {
+      "file": "thunk_0.mp3",
+      "id": 205938,
+      "name": "Arrow Impact",
+      "by": "Twisted_Euphoria",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.613542,
+      "url": "https://freesound.org/s/205938/"
+    },
+    {
+      "file": "thunk_1.mp3",
+      "id": 521552,
+      "name": "Arrow Impact",
+      "by": "omerbhatti34",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.25542,
+      "url": "https://freesound.org/s/521552/"
+    }
+  ],
+  "throw": [
+    {
+      "file": "throw_0.mp3",
+      "id": 422495,
+      "name": "Swinging staff whoosh (low) 03.wav",
+      "by": "Nightflame",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.292993,
+      "url": "https://freesound.org/s/422495/"
+    }
+  ],
+  "boom": [
+    {
+      "file": "boom_0.mp3",
+      "id": 732089,
+      "name": "Boom and Rattle",
+      "by": "GammaGool",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.643583,
+      "url": "https://freesound.org/s/732089/"
+    },
+    {
+      "file": "boom_1.mp3",
+      "id": 755054,
+      "name": "Sound Design Elements Impact SFX PS 017",
+      "by": "AudioPapkin",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 1.73333,
+      "url": "https://freesound.org/s/755054/"
+    }
+  ],
+  "shot": [
+    {
+      "file": "shot_0.mp3",
+      "id": 344143,
+      "name": "Gunshot_001.wav",
+      "by": "Brokenphono",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.666122,
+      "url": "https://freesound.org/s/344143/"
+    },
+    {
+      "file": "shot_1.mp3",
+      "id": 371041,
+      "name": "Single Gunshot 3.wav",
+      "by": "morganpurkis",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.922109,
+      "url": "https://freesound.org/s/371041/"
+    }
+  ],
+  "die": [
+    {
+      "file": "die_0.mp3",
+      "id": 506545,
+      "name": "Pop 02",
+      "by": "LilMati",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.0653968,
+      "url": "https://freesound.org/s/506545/"
+    },
+    {
+      "file": "die_1.mp3",
+      "id": 321163,
+      "name": "TOONY pops.wav",
+      "by": "mikala_oidua",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.357333,
+      "url": "https://freesound.org/s/321163/"
+    },
+    {
+      "file": "die_2.mp3",
+      "id": 439185,
+      "name": "Pop 16.ogg",
+      "by": "FourthWoods",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.144,
+      "url": "https://freesound.org/s/439185/"
+    }
+  ],
+  "heal": [
+    {
+      "file": "heal_0.mp3",
+      "id": 511485,
+      "name": "cartoon_wink_magic_sparkle.wav",
+      "by": "MLaudio",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 1.27129,
+      "url": "https://freesound.org/s/511485/"
+    }
+  ],
+  "place": [
+    {
+      "file": "place_0.mp3",
+      "id": 246420,
+      "name": "[Media] game sound sfx (short, generic, menu)",
+      "by": "waveplaySFX",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.340932,
+      "url": "https://freesound.org/s/246420/"
+    },
+    {
+      "file": "place_1.mp3",
+      "id": 467951,
+      "name": "UI Button Click",
+      "by": "benzix2",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 0.123356,
+      "url": "https://freesound.org/s/467951/"
+    }
+  ],
+  "start": [
+    {
+      "file": "start_0.mp3",
+      "id": 161654,
+      "name": "War Game Battle Level Up",
+      "by": "qubodup",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 3.32701,
+      "url": "https://freesound.org/s/161654/"
+    }
+  ],
+  "win": [
+    {
+      "file": "win_0.mp3",
+      "id": 580310,
+      "name": "Fanfare 2 - Rpg",
+      "by": "colorsCrimsonTears",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 1.80858,
+      "url": "https://freesound.org/s/580310/"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Battleground Style Options — AI War Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1c1c22;
+      --red: #f05d4f;
+      --blue: #4f8af0;
+      --gold: #ffd23f;
+      --muted: #6c6c7a;
+      --line: #e4e4ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f6f7f9;
+      color: var(--ink);
+      font-family: 'Nunito', system-ui, sans-serif;
+      padding: 20px;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    .head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .title {
+      font-family: 'Lilita One', sans-serif; font-size: 32px; color: var(--gold);
+      text-shadow: -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink), 2px 2px 0 var(--ink), 0 4px 0 var(--ink);
+      margin: 0; letter-spacing: 0.5px;
+    }
+    .sub { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 14px;
+      box-shadow: 0 3px 0 var(--ink); padding: 7px 12px;
+    }
+    .btn {
+      font: 800 13px 'Nunito', sans-serif; border: 2px solid var(--ink); border-radius: 10px;
+      background: #fff; padding: 5px 12px; cursor: pointer; box-shadow: 0 2px 0 var(--ink);
+      color: var(--ink); text-decoration: none;
+    }
+    .btn:active { transform: translateY(2px); box-shadow: none; }
+    .btn.on { background: var(--gold); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-hd {
+      padding: 12px 16px; border-bottom: 2px solid var(--line);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    .card-hd h2 { margin: 0; font: 22px 'Lilita One', sans-serif; letter-spacing: 0.3px; }
+    .card-hd p { margin: 3px 0 0; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tag {
+      flex: none; font-size: 11px; font-weight: 900; padding: 3px 10px;
+      border-radius: 999px; border: 2px solid var(--ink); background: #fff8dc;
+    }
+    .stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #eee;
+      overflow: hidden;
+    }
+    .stage canvas { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1 class="title">Battleground &amp; Terrain Options</h1>
+        <div class="sub">Compare 4 natural, cohesive battleground worlds — shown live with your animated Option A Pawn+ Red &amp; Blue armies on top.</div>
+      </div>
+      <div class="bar">
+        <button id="btnUnits" class="btn on">Live Units: ON</button>
+        <button id="btnAnim" class="btn on">Animate: ON</button>
+        <a class="btn" href="/">← Back to Game</a>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <script>
+    const OPTIONS = [
+      {
+        id: 'opt1',
+        title: 'Option 1 — Sunlit Storybook Meadow',
+        tag: 'Natural Painterly Grass',
+        desc: 'Cohesive sage-green meadow with a subtle dirt battle trail, grassy cliff-rimmed hills, lush storybook oak groves, and natural reedy mud pools. Classic Kingdom Rush / Advance Wars feel.',
+        bg: 'assets/terrain_preview/opt1_meadow.jpg',
+      },
+      {
+        id: 'opt2',
+        title: 'Option 2 — Illustrated War Map (Parchment)',
+        tag: 'Ink & Watercolor',
+        desc: 'Warm cream archival parchment with hand-inked contour hills, botanical watercolor tree groves, and sepia marsh pools. Keeps the bright airy readability of the original canvas while feeling 100% cohesive.',
+        bg: 'assets/terrain_preview/opt2_parchment.jpg',
+      },
+      {
+        id: 'opt3',
+        title: 'Option 3 — Minimalist Flat Tabletop',
+        tag: 'Ultra-Clean Modern Flat',
+        desc: 'Calm matte sage-stone tabletop board with soft-shadowed flat stepped plateaus, clean simplified foliage groves, and zero visual clutter — keeps 100% focus on the animated units.',
+        bg: 'assets/terrain_preview/opt3_tabletop.png',
+      },
+      {
+        id: 'opt4',
+        title: 'Option 4 — Warm Golden Plains',
+        tag: 'High Red/Blue Contrast',
+        desc: 'Sun-baked golden-ochre arena earth with deep contrasting emerald woodland groves, warm sandstone hills, and muddy pools. Both Red and Blue teams pop off the warm golden ground.',
+        bg: 'assets/terrain_preview/opt4_plains.jpg',
+      },
+    ];
+
+    // Sample live clash formation overlaid on every battleground (normalized 0..1 coords)
+    const SAMPLE_UNITS = [
+      // Red army (left side facing right)
+      { type: 'catapult', team: 'red', x: 0.14, y: 0.50, sz: 62, phase: 0 },
+      { type: 'archer',   team: 'red', x: 0.19, y: 0.30, sz: 38, phase: 2 },
+      { type: 'archer',   team: 'red', x: 0.17, y: 0.37, sz: 38, phase: 5 },
+      { type: 'sniper',   team: 'red', x: 0.23, y: 0.72, sz: 44, phase: 3 },
+      { type: 'medic',    team: 'red', x: 0.33, y: 0.62, sz: 38, phase: 4 },
+      { type: 'knight',   team: 'red', x: 0.38, y: 0.44, sz: 60, phase: 1 },
+      { type: 'giant',    team: 'red', x: 0.42, y: 0.59, sz: 76, phase: 3 },
+      { type: 'recruit',  team: 'red', x: 0.46, y: 0.48, sz: 38, phase: 4 },
+      { type: 'shield',   team: 'red', x: 0.47, y: 0.56, sz: 40, phase: 2 },
+      // Blue army (right side facing left)
+      { type: 'recruit',  team: 'blue', x: 0.54, y: 0.49, sz: 38, phase: 6, flip: true },
+      { type: 'shield',   team: 'blue', x: 0.53, y: 0.57, sz: 40, phase: 4, flip: true },
+      { type: 'giant',    team: 'blue', x: 0.59, y: 0.58, sz: 76, phase: 5, flip: true },
+      { type: 'knight',   team: 'blue', x: 0.62, y: 0.44, sz: 60, phase: 3, flip: true },
+      { type: 'medic',    team: 'blue', x: 0.68, y: 0.60, sz: 38, phase: 1, flip: true },
+      { type: 'archer',   team: 'blue', x: 0.81, y: 0.32, sz: 38, phase: 1, flip: true },
+      { type: 'archer',   team: 'blue', x: 0.84, y: 0.39, sz: 38, phase: 4, flip: true },
+      { type: 'sniper',   team: 'blue', x: 0.77, y: 0.72, sz: 44, phase: 6, flip: true },
+      { type: 'catapult', team: 'blue', x: 0.86, y: 0.50, sz: 62, phase: 4, flip: true },
+    ];
+
+    let showUnits = true;
+    let animate = true;
+    const bgImgs = {};
+    const unitImgs = {};
+    let manifest = {};
+    const canvases = [];
+
+    const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = src; });
+
+    async function init() {
+      const m = await fetch('assets/anim/manifest.json').then((r) => r.json());
+      for (const u of m) manifest[u.id] = u;
+
+      const neededTypes = [...new Set(SAMPLE_UNITS.map((u) => u.type))];
+      await Promise.all([
+        ...OPTIONS.map(async (o) => { bgImgs[o.id] = await loadImg(o.bg); }),
+        ...neededTypes.map(async (t) => {
+          const [r, b] = await Promise.all([
+            loadImg(`assets/anim/${t}_red_strip.png`),
+            loadImg(`assets/anim/${t}_blue_strip.png`),
+          ]);
+          unitImgs[t] = { red: r, blue: b };
+        }),
+      ]);
+
+      const grid = document.getElementById('grid');
+      grid.innerHTML = OPTIONS.map((o) => `
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <h2>${o.title}</h2>
+              <p>${o.desc}</p>
+            </div>
+            <span class="tag">${o.tag}</span>
+          </div>
+          <div class="stage"><canvas data-id="${o.id}"></canvas></div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('canvas').forEach((cv) => canvases.push({ id: cv.dataset.id, cv }));
+      requestAnimationFrame(loop);
+    }
+
+    let tAcc = 0, last = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (animate) tAcc += dt * 9.5;
+      const baseF = Math.floor(tAcc);
+      const dpr = window.devicePixelRatio || 1;
+
+      for (const { id, cv } of canvases) {
+        const rect = cv.getBoundingClientRect();
+        const cw = Math.round(rect.width * dpr);
+        const ch = Math.round(rect.height * dpr);
+        if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+        const ctx = cv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const W = rect.width, H = rect.height;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        const bg = bgImgs[id];
+        if (bg) ctx.drawImage(bg, 0, 0, W, H);
+
+        if (showUnits) {
+          const scale = W / 660;
+          const sorted = SAMPLE_UNITS.slice().sort((a, b) => a.y - b.y);
+          for (const u of sorted) {
+            const strip = unitImgs[u.type]?.[u.team];
+            const info = manifest[u.type];
+            if (!strip || !info) continue;
+            const f = animate ? (baseF + u.phase) % 9 : 0;
+            const sw = strip.naturalHeight;
+            const sz = u.sz * scale;
+            const x = u.x * W, y = u.y * H;
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = 'rgba(20,24,20,0.22)';
+            ctx.beginPath();
+            ctx.ellipse(0, 1, sz * 0.24, sz * 0.075, 0, 0, Math.PI * 2);
+            ctx.fill();
+            if (u.flip) ctx.scale(-1, 1);
+            ctx.drawImage(strip, f * sw, 0, sw, sw, -sz * info.anchorX, -sz * info.groundY, sz, sz);
+            ctx.restore();
+          }
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+
+    const btnUnits = document.getElementById('btnUnits');
+    btnUnits.onclick = () => {
+      showUnits = !showUnits;
+      btnUnits.classList.toggle('on', showUnits);
+      btnUnits.textContent = showUnits ? 'Live Units: ON' : 'Live Units: OFF';
+    };
+    const btnAnim = document.getElementById('btnAnim');
+    btnAnim.onclick = () => {
+      animate = !animate;
+      btnAnim.classList.toggle('on', animate);
+      btnAnim.textContent = animate ? 'Animate: ON' : 'Animate: OFF';
+    };
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI War Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="arena"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <span class="badge"><svg viewBox="0 0 24 24"><path d="M5 19L17 7 M17 7l2-3 1 1-3 2 M7 21l-4-4 M19 19L7 7 M7 7L5 4 4 5l3 2 M17 21l4-4" /></svg></span>
+      <span class="word">AI War Simulator</span>
+    </div>
+    <div class="tools">
+      <span class="tgroup setup-only">
+        <button id="btnErase" class="tool" title="Eraser (E), or right-click drag">
+          <svg viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H6l-2-2 11-12z M9 9l6 6" /></svg>
+        </button>
+        <button id="btnType" class="tool" title="Type orders, same format the AIs use">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M7 10h.01 M11 10h.01 M15 10h.01 M8 14h8" /></svg>
+        </button>
+        <button id="btnMap" class="tool" title="New map (M)">
+          <svg viewBox="0 0 24 24"><path d="M3 19l6-9 4 6 3-4 5 7z M15 7a1.5 1.5 0 1 0 0.01 0" /></svg>
+        </button>
+      </span>
+      <button id="btnClear" class="tool" title="Clear / stop battle (C)">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13" /></svg>
+      </button>
+      <button id="btnPause" class="tool" title="Pause (Space)">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14 M16 5v14" /></svg>
+      </button>
+      <button id="btnSpeed" class="tool txt" title="Battle speed">1x</button>
+      <button id="btn3D" class="tool txt" title="Toggle 2.5D / 3D Action Cam (V)">3D</button>
+      <button id="btnSound" class="tool" title="Sound">
+        <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M16 9c1.5 1.5 1.5 4.5 0 6 M18.5 6.5c3 3 3 8 0 11" /></svg>
+      </button>
+      <span class="tgroup setup-only">
+        <span class="sep"></span>
+        <button id="btnTourney" class="tool" title="AI tournament">
+          <svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0z M7 6H4c0 3 1.5 4.5 3 5 M17 6h3c0 3-1.5 4.5-3 5 M12 14v4 M8 20h8" /></svg>
+        </button>
+        <button id="btnBoard" class="tool" title="Leaderboard">
+          <svg viewBox="0 0 24 24"><path d="M5 20V12 M12 20V5 M19 20v-5" /></svg>
+        </button>
+        <button id="btnSettings" class="tool" title="Settings and models">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M4.9 19.1L7 17 M17 7l2.1-2.1" /></svg>
+        </button>
+      </span>
+    </div>
+  </header>
+
+  <section class="teams">
+    <div class="team-card" data-team="0">
+      <div class="tc-head"><span class="dot"></span><img class="tc-logo" alt="" /><select class="ctrl" title="Who commands this army?"></select><span class="money"></span></div>
+      <div class="bar"><i></i></div>
+      <div class="tc-army"></div>
+      <div class="tc-meta"></div>
+    </div>
+    <div class="hud">
+      <div id="clock" class="clock"></div>
+      <div id="tug" class="tug hidden"><i class="r"></i><i class="b"></i></div>
+      <div id="status" class="status"></div>
+    </div>
+    <div class="team-card" data-team="1">
+      <div class="tc-head"><span class="dot"></span><img class="tc-logo" alt="" /><select class="ctrl" title="Who commands this army?"></select><span class="money"></span></div>
+      <div class="bar"><i></i></div>
+      <div class="tc-army"></div>
+      <div class="tc-meta"></div>
+    </div>
+  </section>
+
+  <div id="dock" class="dock">
+    <nav id="palette" class="palette"></nav>
+    <button id="fight" class="fight">FIGHT!</button>
+  </div>
+
+  <div id="cam3dBar" class="cam3d-bar hidden">
+    <button id="btnCamAuto" class="c3-btn on" title="Automatically track the hottest action">Auto Action</button>
+    <span class="c3-sep"></span>
+    <span class="c3-grp">
+      <button class="c3-btn" data-preset="low" title="Low ground-level angle">Low</button>
+      <button class="c3-btn on" data-preset="mid" title="Balanced 2.5D diorama angle">Mid</button>
+      <button class="c3-btn" data-preset="high" title="Elevated 3D overview">High</button>
+    </span>
+    <span class="c3-hint">Drag orbit · Right-drag pan · Scroll zoom</span>
+    <button id="btnCam2D" class="c3-btn" title="Return to 2D top-down view (V)">2D</button>
+  </div>
+
+  <div id="countdown" class="countdown hidden"></div>
+
+  <div id="banner" class="banner hidden">
+    <div class="b-card">
+      <div class="b-title"></div>
+      <div class="b-sub"></div>
+      <div class="b-armies"></div>
+      <div class="b-mvp"></div>
+      <div class="b-btns">
+        <button class="btn" data-act="replay" title="Same armies, new dice">Replay</button>
+        <button class="btn" data-act="edit" title="Back to setup">Edit armies</button>
+        <button class="btn primary" data-act="redraft" title="Let the AIs draft again">New draft</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="tpanel" class="tpanel hidden"></aside>
+
+  <div id="handoff" class="handoff hidden">
+    <div class="ho-card">
+      <div class="ho-badge">BLIND PASS &amp; PLAY</div>
+      <div id="hoTitle" class="ho-title">PASS TO BLUE!</div>
+      <p id="hoSub" class="ho-sub">Red's army is locked and hidden. Make sure Red looks away before continuing!</p>
+      <button id="hoGo" class="btn primary ho-btn">Start Blue's Turn</button>
+    </div>
+  </div>
+
+  <section id="bracketScene" class="bscene hidden">
+    <div class="bs-shell">
+      <header class="bs-head">
+        <div class="bs-left">
+          <span class="bs-trophy">🏆</span>
+          <div>
+            <h2 id="bsTitle" class="bs-title">Double Elimination</h2>
+            <div id="bsMeta" class="bs-meta"></div>
+          </div>
+        </div>
+        <div class="bs-actions">
+          <label class="bs-auto"><input id="bsAutoAi" type="checkbox" checked /> Auto-run AI matches</label>
+          <button id="bsHide" class="btn small">Hide</button>
+          <button id="bsStop" class="btn small">Stop</button>
+        </div>
+      </header>
+      <div id="bsSpotlight" class="bs-spot"></div>
+      <div id="bsCanvasWrap" class="bs-wrap">
+        <div id="bsStage" class="bs-stage">
+          <svg id="bsLines" class="bs-lines"></svg>
+          <div id="bsTree" class="bs-tree"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="dlgSettings">
+    <h2>Settings</h2>
+    <div id="keyState" class="keystate"></div>
+    <label>Models (OpenRouter IDs)</label>
+    <div id="modelRows" class="model-rows"></div>
+    <div class="row">
+      <input id="modelAdd" list="modelList" placeholder="Search OpenRouter models, e.g. anthropic/..." />
+      <button class="btn" id="modelAddBtn">Add</button>
+      <button class="btn" id="modelReset" title="Restore the top-10 list">Reset list</button>
+    </div>
+    <div class="grid2">
+      <label>Budget ($)<input id="setBudget" type="number" min="50" max="5000" step="10" /></label>
+      <label>Time limit (seconds at 1x)<input id="setTime" type="number" min="30" max="900" step="10" /></label>
+      <label>Reasoning
+        <select id="setReasoning">
+          <option value="off">Off (fewest tokens)</option>
+          <option value="minimal">Minimal</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="default">Model default</option>
+        </select>
+      </label>
+      <label>Max output tokens<input id="setMaxTok" type="number" min="40" max="8000" step="20" /></label>
+      <label>Terrain
+        <select id="setMap">
+          <option value="random">Random every map</option>
+          <option value="mixed">Mixed</option>
+          <option value="open">Open field (no terrain)</option>
+          <option value="rocks">Rocks</option>
+          <option value="woods">Woods</option>
+          <option value="hills">Hills</option>
+          <option value="marsh">Marsh</option>
+          <option value="ruins">Ruins</option>
+        </select>
+      </label>
+    </div>
+    <label class="check"><input id="setUnlimited" type="checkbox" /> Sandbox: unlimited money for humans</label>
+    <details>
+      <summary>Prompt sent to each AI</summary>
+      <pre id="promptPreview"></pre>
+    </details>
+    <div class="row end"><button class="btn primary" id="settingsClose">Done</button></div>
+  </dialog>
+
+  <dialog id="dlgOrders">
+    <h2>Type your orders</h2>
+    <p class="muted">Same format the AIs use, one line per group: <code>CODE COUNT ROW LANE</code>. ROW f/m/b = front/middle/back. LANE 1/2/3 = top/center/bottom, 0 = spread.</p>
+    <div class="codes" id="ordersCodes"></div>
+    <div class="grid2">
+      <label>Army<select id="ordersTeam"></select></label>
+      <label>Cost<input id="ordersCost" disabled /></label>
+    </div>
+    <textarea id="ordersText" rows="7" spellcheck="false" placeholder="S 12 f 0&#10;K 4 m 1&#10;A 10 b 2"></textarea>
+    <div class="row end">
+      <button class="btn" id="ordersCancel">Cancel</button>
+      <button class="btn primary" id="ordersApply">Deploy</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlgTourney">
+    <h2>Tournament</h2>
+    <p class="muted">Mix AI models and human players. AI teams draft blind; Human vs Human matches use blind turn-by-turn placement. Results save to <code>data/results.jsonl</code>.</p>
+    <label>Human players (optional)</label>
+    <div class="row">
+      <input id="tHumanInput" placeholder="Enter player name, e.g. Alex or Sam" maxlength="24" />
+      <button class="btn" id="tHumanAdd" type="button">Add player</button>
+      <button class="btn" id="tHumanQuick" type="button" title="Quickly add yourself">+ You</button>
+    </div>
+    <div id="tHumans" class="thumans"></div>
+    <label>AI Competitors <button class="btn small" id="tAll" type="button">all</button> <button class="btn small" id="tNone" type="button">none</button></label>
+    <div id="tModels" class="tmodels"></div>
+    <div class="grid2">
+      <label>Format
+        <select id="tFormat">
+          <option value="de" selected>Double elimination (2 lives + bracket)</option>
+          <option value="ko">Knockout (single elimination bracket)</option>
+          <option value="rr">Round robin (everyone plays everyone)</option>
+          <option value="rr2">Double round robin (both sides)</option>
+        </select>
+      </label>
+      <label>AI battle speed
+        <select id="tSpeed">
+          <option value="1">1x (watch)</option>
+          <option value="2">2x</option>
+          <option value="4" selected>4x</option>
+          <option value="40">Max (instant AI vs AI)</option>
+        </select>
+      </label>
+    </div>
+    <p class="muted" id="tEstimate"></p>
+    <div class="row end">
+      <button class="btn" id="tCancel">Cancel</button>
+      <button class="btn primary" id="tStart">Start tournament</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlgBoard">
+    <h2>Leaderboard</h2>
+    <div id="boardBody"></div>
+    <div class="row end"><button class="btn primary" id="boardClose">Close</button></div>
+  </dialog>
+
+  <datalist id="modelList"></datalist>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
